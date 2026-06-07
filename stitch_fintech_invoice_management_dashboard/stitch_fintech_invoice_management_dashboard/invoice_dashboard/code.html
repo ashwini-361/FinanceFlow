@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinanceFlow - Invoices Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#5a6c00",
+                        "text-primary": "#1A1A1A",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-container": "#838483",
+                        "surface-container": "#f0eded",
+                        "on-secondary-fixed-variant": "#3f4c00",
+                        "surface-base": "#000000",
+                        "surface-raised": "#D2F52C",
+                        "primary-container": "#1b1b1b",
+                        "surface-container-high": "#eae7e7",
+                        "on-surface-variant": "#4c4546",
+                        "primary": "#000000",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-highest": "#e5e2e1",
+                        "outline": "#7e7576",
+                        "surface-strong": "#F7F7F5",
+                        "border-glass": "rgba(255, 255, 255, 0.4)",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1a1c1b",
+                        "secondary-fixed-dim": "#b4d400",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "secondary": "#556500",
+                        "on-background": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#cef127",
+                        "tertiary-fixed-dim": "#c6c7c5",
+                        "text-secondary": "#666666",
+                        "on-tertiary-fixed": "#1a1c1b",
+                        "success-ramp": "#228641",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed": "#181e00",
+                        "tertiary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "tertiary-fixed": "#e2e3e1",
+                        "surface-tint": "#5e5e5e",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline-variant": "#cfc4c5",
+                        "background": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "secondary-container": "#cef127",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed": "#1b1b1b",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#848484",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "surface": "#fcf9f8",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-primary": "#c6c6c6",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#313030",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "gutter": "20px",
+                        "container-margin": "40px"
+                    },
+                    "fontFamily": {
+                        "label-xs": ["JetBrains Mono"],
+                        "body-base": ["Hanken Grotesk"],
+                        "headline-xl-mobile": ["Hanken Grotesk"],
+                        "headline-2xl": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-4xl": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-3xl": ["Hanken Grotesk"],
+                        "body-xl": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-xs": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-2xl": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-4xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-3xl": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-xl": ["20px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F7F7F5; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .nav-glass {
+            background: rgba(27, 27, 27, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e5e2e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cfc4c5;
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base text-text-primary antialiased flex h-screen overflow-hidden selection:bg-surface-raised selection:text-surface-base">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 nav-glass flex flex-col h-full py-xl shadow-lg z-50">
+<div class="px-lg mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-raised flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-base" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-2xl text-headline-2xl text-surface-container-lowest tracking-tight">FinanceFlow</h1>
+<p class="font-label-xs text-label-xs text-on-primary-container opacity-70">Enterprise Tier</p>
+</div>
+</div>
+<div class="px-lg mb-xl">
+<button class="w-full bg-surface-raised text-surface-base font-label-sm text-label-sm py-sm px-md rounded-lg flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 duration-150 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Invoice
+            </button>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-sm">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-primary-container opacity-70 hover:opacity-100 hover:bg-primary-fixed-dim/10 transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-primary-container opacity-70 hover:opacity-100 hover:bg-primary-fixed-dim/10 transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">group</span>
+                Customers
+            </a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-secondary-fixed font-bold border-l-4 border-secondary-fixed bg-primary-fixed-dim/10 transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+                Invoices
+            </a>
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-primary-container opacity-70 hover:opacity-100 hover:bg-primary-fixed-dim/10 transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Analytics
+            </a>
+</nav>
+<div class="mt-auto px-sm">
+<a class="flex items-center gap-md py-sm px-md rounded-lg text-on-primary-container opacity-70 hover:opacity-100 hover:bg-primary-fixed-dim/10 transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col h-full bg-surface-strong">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full glass-panel flex justify-between items-center h-16 px-gutter shadow-sm">
+<div class="flex-1 flex items-center">
+<div class="relative w-96 focus-within:ring-2 focus-within:ring-secondary rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded-lg py-sm pl-xl pr-md font-body-base text-body-base text-text-primary placeholder-outline focus:outline-none focus:border-secondary transition-colors" placeholder="Search invoices, customers, or amounts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-px h-6 bg-surface-variant mx-xs"></div>
+<button class="flex items-center gap-sm pl-sm hover:opacity-80 transition-opacity">
+<img alt="CFO Profile" class="w-8 h-8 rounded-full border border-surface-variant" data-alt="A professional headshot of a corporate executive, specifically a CFO, used as an avatar in a fintech dashboard. The image should be sharp, modern, and convey authority and competence. The lighting should be studio-quality, bright, and clean. The background should be a neutral, light gray to match a clinical, corporate minimalism aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLtRfIj8TILTfPLf3JYWYYFPCj12bBPjnhTB4o9cd6Ac3HJqd8dqCXGsc4_Hbb5sH-dZQeYPMb8AD_U1wGSeUwC8iq5J4L4E31StnyqX3vfXp13vX7jFKQhCXfZ_3IJk2cP2ytQ-0nlWA_5MNxma2NZpiNF81alpUc8tQnFDKOMcCiRUDX0D256DLyM3CTDT7lSHpMhrM6VPk8rvB55P0GE7lQCcdvbYcQ8BXpctfxbrPYToEH0Jd5CuLDQ"/>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto custom-scrollbar p-container-margin">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-3xl text-headline-3xl text-text-primary tracking-tight">Invoices</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-xs">Manage and track your accounts receivable.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm bg-surface-container-lowest border border-surface-variant rounded-lg font-label-sm text-label-sm text-text-primary flex items-center gap-xs hover:bg-surface-variant/30 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+<!-- KPI 1 -->
+<div class="glass-panel rounded-xl p-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-surface-raised/10 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<p class="font-label-xs text-label-xs text-text-secondary uppercase tracking-wider mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+                        Total Outstanding
+                    </p>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-4xl text-headline-4xl text-text-primary font-label-xs">$1.24M</h3>
+<div class="flex items-center text-success-ramp font-label-xs text-label-xs bg-success-ramp/10 px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            +4.2%
+                        </div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-panel rounded-xl p-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-success-ramp/5 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<p class="font-label-xs text-label-xs text-text-secondary uppercase tracking-wider mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+                        Paid This Month
+                    </p>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-4xl text-headline-4xl text-text-primary font-label-xs">$842K</h3>
+<div class="flex items-center text-success-ramp font-label-xs text-label-xs bg-success-ramp/10 px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            +12.5%
+                        </div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-panel rounded-xl p-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<p class="font-label-xs text-label-xs text-text-secondary uppercase tracking-wider mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">pending_actions</span>
+                        Pending Invoices
+                    </p>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-4xl text-headline-4xl text-text-primary font-label-xs">142</h3>
+<div class="flex items-center text-text-secondary font-label-xs text-label-xs bg-surface-variant/50 px-xs py-[2px] rounded">
+<span class="material-symbols-outlined text-[14px]">trending_flat</span>
+                            0.0%
+                        </div>
+</div>
+</div>
+</div>
+<!-- Data Section Wrapper -->
+<div class="glass-panel rounded-xl shadow-sm border border-surface-variant flex flex-col bg-surface-container-lowest/80">
+<!-- Filter Bar -->
+<div class="p-md border-b border-surface-variant flex items-center justify-between gap-md bg-surface-container-lowest rounded-t-xl">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<select class="appearance-none bg-transparent border border-surface-variant rounded-lg py-sm pl-sm pr-xl font-label-sm text-label-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent cursor-pointer">
+<option>All Statuses</option>
+<option>Paid</option>
+<option>Overdue</option>
+<option>Draft</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-transparent border border-surface-variant rounded-lg py-sm pl-sm pr-xl font-label-sm text-label-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent cursor-pointer">
+<option>Any Tax Rate</option>
+<option>Standard (20%)</option>
+<option>Reduced (5%)</option>
+<option>Zero (0%)</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="relative">
+<button class="flex items-center gap-xs bg-transparent border border-surface-variant rounded-lg py-sm px-sm font-label-sm text-label-sm text-text-primary hover:bg-surface-variant/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                Date Range
+                            </button>
+</div>
+</div>
+<div>
+<button class="text-text-secondary hover:text-text-primary transition-colors font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            More Filters
+                        </button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 border-b border-surface-variant">
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold whitespace-nowrap">Invoice ID</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold">Customer</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold text-right">Amount</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold text-right">Tax %</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold text-right">Total</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold text-center">Status</th>
+<th class="py-sm px-md font-label-xs text-label-xs text-text-secondary uppercase tracking-wider font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1: Paid -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary whitespace-nowrap">INV-0021</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center font-label-xs text-label-xs text-text-secondary">AC</div>
+<span class="font-label-sm text-label-sm text-text-primary font-medium">Acme Corp</span>
+</div>
+</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right">$4,500.00</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-secondary text-right">20%</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right font-medium">$5,400.00</td>
+<td class="py-md px-md text-center">
+<span class="inline-flex items-center justify-center px-sm py-[2px] rounded-xl font-label-xs text-label-xs bg-success-ramp/10 text-success-ramp border border-success-ramp/20">Paid</span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-text-secondary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Overdue -->
+<tr class="hover:bg-surface-container/30 transition-colors group bg-error/5">
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary whitespace-nowrap">INV-0022</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center font-label-xs text-label-xs text-text-secondary">GL</div>
+<span class="font-label-sm text-label-sm text-text-primary font-medium">Globex Inc</span>
+</div>
+</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right">$12,000.00</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-secondary text-right">20%</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right font-medium">$14,400.00</td>
+<td class="py-md px-md text-center">
+<span class="inline-flex items-center justify-center px-sm py-[2px] rounded-xl font-label-xs text-label-xs bg-error/10 text-error border border-error/20">Overdue</span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-text-secondary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Pending -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary whitespace-nowrap">INV-0023</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center font-label-xs text-label-xs text-text-secondary">SO</div>
+<span class="font-label-sm text-label-sm text-text-primary font-medium">Soylent Corp</span>
+</div>
+</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right">$850.00</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-secondary text-right">0%</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right font-medium">$850.00</td>
+<td class="py-md px-md text-center">
+<span class="inline-flex items-center justify-center px-sm py-[2px] rounded-xl font-label-xs text-label-xs bg-surface-variant text-on-surface-variant border border-outline/20">Unpaid</span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-text-secondary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Draft -->
+<tr class="hover:bg-surface-container/30 transition-colors group text-text-secondary">
+<td class="py-md px-md font-label-xs text-label-xs whitespace-nowrap">INV-0024</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center font-label-xs text-label-xs text-text-secondary border border-dashed border-outline/50">IW</div>
+<span class="font-label-sm text-label-sm font-medium">Initech LLC</span>
+</div>
+</td>
+<td class="py-md px-md font-label-xs text-label-xs text-right">-</td>
+<td class="py-md px-md font-label-xs text-label-xs text-right">-</td>
+<td class="py-md px-md font-label-xs text-label-xs text-right font-medium">-</td>
+<td class="py-md px-md text-center">
+<span class="inline-flex items-center justify-center px-sm py-[2px] rounded-xl font-label-xs text-label-xs bg-transparent text-text-secondary border border-dashed border-outline/50">Draft</span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-text-secondary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Paid -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary whitespace-nowrap">INV-0025</td>
+<td class="py-md px-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center font-label-xs text-label-xs text-text-secondary">MC</div>
+<span class="font-label-sm text-label-sm text-text-primary font-medium">Massive Dynamic</span>
+</div>
+</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right">$45,000.00</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-secondary text-right">20%</td>
+<td class="py-md px-md font-label-xs text-label-xs text-text-primary text-right font-medium">$54,000.00</td>
+<td class="py-md px-md text-center">
+<span class="inline-flex items-center justify-center px-sm py-[2px] rounded-xl font-label-xs text-label-xs bg-success-ramp/10 text-success-ramp border border-success-ramp/20">Paid</span>
+</td>
+<td class="py-md px-md text-right">
+<button class="text-text-secondary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-sm px-md border-t border-surface-variant flex items-center justify-between bg-surface-container-lowest rounded-b-xl">
+<p class="font-label-sm text-label-sm text-text-secondary">
+                        Showing <span class="font-medium text-text-primary">1-20</span> of <span class="font-medium text-text-primary">2,000</span>
+</p>
+<div class="flex items-center gap-sm">
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-variant hover:text-text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-surface-base bg-surface-raised font-label-sm text-label-sm font-medium transition-colors">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-variant hover:text-text-primary font-label-sm text-label-sm transition-colors">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-variant hover:text-text-primary font-label-sm text-label-sm transition-colors">3</button>
+<span class="text-text-secondary">...</span>
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-variant hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
